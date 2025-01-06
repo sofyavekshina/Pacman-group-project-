@@ -9,7 +9,7 @@ def find_place (list : list[int | float], data : int | float) -> int:
     r : int = len(list)
     l : int = 0
     while r - l > 1:
-        m : int = (r + l) / 2
+        m : int = (r + l) // 2
         if data >= list[m]:
             r = m
         else:
@@ -44,6 +44,19 @@ class AbstractHistory(ABC):
         return self.time_list[:count]
 
     @abstractmethod
+    def draw(self) -> None:
+        '''отрисовка истории'''
+        pass
+
+
+class History(AbstractHistory):
+    '''класс истории'''
+    def add (self, data : int, time : datetime.time) -> None:
+        '''Добавление данного кол-ва очков в таблицу за данное время'''
+        index : int = find_place(self.score_list, data)
+        self.score_list.insert(index, data)
+        self.time_list.insert(index, time)
+
     def draw(self) -> None:
         '''отрисовка истории'''
         pass
