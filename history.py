@@ -2,6 +2,8 @@ from abc import ABC, abstractmethod
 import datetime
 import pyray
 from raylib import colors
+import text
+import block
 def find_place (list : list[int | float], data : int | float) -> int:
     '''функция, которая находит место (индекс) новому значению в старом списке так, чтобы список оставался по убыванию'''
     if len(list) == 0 or data >= list[0]: return 0
@@ -57,6 +59,21 @@ class History(AbstractHistory):
         self.score_list.insert(index, data)
         self.time_list.insert(index, time)
 
-    def draw(self) -> None:
-        '''отрисовка истории'''
-        pass
+    def draw(self, count, start_x : int, start_y : int, color_text = colors.WHITE, color_block = colors.GRAY, size : int = 20, font = None, length : int = 608, height : int = 32) -> None:
+        '''отрисовка истории - первые count значений
+        :param start_x, start_y: - координаты начала списка (верзний левый угол)
+        :param color_text, color_block: - цвета текста и блока
+        :param size: - размер текста
+        :param font: - шрифт
+        :param lenght: - длина одной строки
+        :param height: - высота одной строки
+        '''
+        x, y = start_x, start_y
+        for i in range(count):
+            b : block.Block = block.Block(x, y, length, height, color_block)
+            t_score : text.Text = text.Text(f"{self.score_list[i]}", (x + height, y + (height - size)//2), font, color_text, size)
+            t_time : text.Text = text.Text(f"{self.time_list[i].minute} min. {self.time_list[i].second} sec.", (x + height + length // 2, y + (height - size)//2), font, color_text, size)
+            b.draw()
+            t_score.draw()
+            t_time.draw()
+            y += 2 * height
