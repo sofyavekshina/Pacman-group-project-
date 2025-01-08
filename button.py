@@ -1,51 +1,26 @@
-from abc import ABC, abstractmethod
 from raylib import *
+from abstract_button import AbstractButton
+from text import Text
 
-class Button(ABC):
-    """
-    Абстрактный класс для кнопки
-    """
-
-    def init(self, x, y, width, height, target_scene, color=None, text_object = None):
-        """
-            x - Координата x левого верхнего угла кнопки
-            y - Координата y левого верхнего угла кнопки
-            width - Ширина кнопки
-            height - Высота кнопки
-            target_scene - сцена, в которую нужно переместиться при нажатии
-            color - Цвет кнопки
-            text_object - Объект текста (ПЕРЕД СОЗДАНИЕМ КНОПКИ, СОЗДАЙТЕ ОБЪЕКТ ТЕКСТА ДЛЯ НЕЕ)
-        """
-        self.rect = Rectangle(x, y, width, height)
-        self.target_scene = target_scene
-        self.color = color
-        if text_object:
-            self.text_object = text_object
-        else:
-            self.text_object = None #По идее, эта штука спасает от ошибки
-
-    @abstractmethod
+class Button(AbstractButton):
+    
+    def __init__(self, x, y, width, height, target_scene, color=None, text="", font=None, text_size=20, text_color=rl.BLACK, text_position=(None, None)):
+        super().__init__(x, y, width, height, target_scene, color, text="", font=font, text_size=text_size, text_color=text_color)
+        self.text = text
+        self.text_position = text_position or (int(x + width / 2), int(y + height / 2))  # Значение по умолчанию, по факту, оно кривое, проще заносить в него данные извне с помощью text_position()
+        self.text_object = Text(self.text, self.text_position, font, text_color, text_size)
+    
     def draw(self):
-        """
-        Метод для отрисовки кнопки. Должен быть реализован в дочерних классах
-        """
-        pass
+        DrawRectangleRec(self.rect, self.color or rl.GRAY)
+        if self.text_object:
+            self.text_object.draw()
 
-    def is_clicked(self):
-        """
-        Проверяет, была ли кнопка нажата (вернет Тру/Фолз)
-        """
-        mouse_position = GetMousePosition()
-        return CheckCollisionPointRec(mouse_position, self.rect) and IsMouseButtonPressed(MOUSE_BUTTON_LEFT)
+# ТАк, объясняю как с этим работать 
+# Создаете объект текста
+# button = ButtonStartGame(100, 100, 200, 50, "game", text="Начать игру", text_color=colors.BLACK, font=font, text_size=20, text_position=(150, 125))
+# text_position=(150, 125) - это важно, оно определяет где будет текст на кнопке, есть функционал по умолчанию, но он слегка сносит кнопку вниз
+# пока что используйте метод is_clicked, как появятся сцены, перемещение будет встроено в Кнопки
 
-    def get_target_scene(self):
-        """
-        Возвращает имя сцены, на которую нужно переключиться при нажатии кнопки
-        """
-        return self.target_scene
+# пока что нет реализации сцен, как только она появится, маякните, и кнопки смогут с ними работать        
 
-    def get_rect(self):
-        """
-        Возвращает прямоугольник, описывающий кнопку
-        """
-        return self.rect
+# Примечание - Это не финальная версия классов кнопок, сейчас оно написано *ровно* на том уровне, чтобы оно могло существовать и работать, чтобы вы уже могли делать кнопки.
