@@ -8,5 +8,8 @@ class Block():
         self.width = width
         self.color = color
     
+    def get_block(self) -> pyray.Rectangle:
+        return pyray.Rectangle(self.position[0], self.position[1], self.width, self.height)
+
     def draw(self):
-        pyray.draw_rectangle(self.position[0], self.position[1], self.width, self.height, self.color)
+        pyray.draw_rectangle_rec(self.get_block(), self.color)
