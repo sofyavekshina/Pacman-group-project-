@@ -1,28 +1,22 @@
 from abc import ABC, abstractmethod
 from raylib import *
+from block import Block # Не уверен что эта строка нужна, но лишней не будет
+from text import Text # Не уверен что эта строка нужна, но лишней не будет
 
 class AbstractButton(ABC):
     """
     Абстрактный класс для кнопки
     """
 
-    def init(self, x, y, width, height, target_scene, color=None, text_object = None):
+    def __init__(self, text_object=None, block_object=None, action=None):
         """
-            x - Координата x левого верхнего угла кнопки
-            y - Координата y левого верхнего угла кнопки
-            width - Ширина кнопки
-            height - Высота кнопки
-            target_scene - сцена, в которую нужно переместиться при нажатии
-            color - Цвет кнопки
+            block_object  - Объект блока кнопки (ПЕРЕД СОЗДАНИЕМ КНОПКИ, СОЗДАЙТЕ ОБЪЕКТ БЛОКА ДЛЯ НЕЕ)
             text_object - Объект текста (ПЕРЕД СОЗДАНИЕМ КНОПКИ, СОЗДАЙТЕ ОБЪЕКТ ТЕКСТА ДЛЯ НЕЕ)
+            action - Функция для выполнения при нажатии кнопки
         """
-        self.rect = Rectangle(x, y, width, height)
-        self.target_scene = target_scene
-        self.color = color
-        if text_object:
-            self.text_object = text_object
-        else:
-            self.text_object = None #По идее, эта штука спасает от ошибки
+        self.block_object = block_object
+        self.text_object = text_object
+        self.action = action
 
     @abstractmethod
     def draw(self):
@@ -31,21 +25,31 @@ class AbstractButton(ABC):
         """
         pass
 
+    @abstractmethod
+    def do(self):
+        """
+        Метод для выполнения действия кнопки. Должен быть реализован в дочерних классах
+        """
+        pass
+
     def is_clicked(self):
         """
         Проверяет, была ли кнопка нажата (вернет Тру/Фолз)
         """
         mouse_position = GetMousePosition()
-        return CheckCollisionPointRec(mouse_position, self.rect) and IsMouseButtonPressed(MOUSE_BUTTON_LEFT)
+        return CheckCollisionPointRec(mouse_position,
+        Rectangle(self.block_object.position[0], self.block_object.position[1],
+        self.block_object.width,
+        self.block_object.height)) and IsMouseButtonPressed(MOUSE_BUTTON_LEFT)
 
-    def get_target_scene(self):
+    def get_block(self):
         """
-        Возвращает имя сцены, на которую нужно переключиться при нажатии кнопки
+        Возвращает блок, описывающий кнопку
         """
-        return self.target_scene
+        return self.block_object
 
-    def get_rect(self):
+    def get_text(self):
         """
-        Возвращает прямоугольник, описывающий кнопку
+        Возвращает текст объекта
         """
-        return self.rect
+        return self.text_object.text
