@@ -22,18 +22,15 @@ class Counter:
     def get(self) -> int | float: 
         return self.value
     
-    def draw(self, start_x : int, start_y : int, text_before : str = '', color_text = colors.WHITE, color_block = colors.GRAY, size : int = 20, font = None, length : int = 608, height : int = 32) -> None:
+    def draw(self, block : block.Block = block.Block(0, 0, 608, 32, colors.GRAY), text_before : str = '', color_text = colors.WHITE, size : int = 20, font = None, ) -> None:
         '''отрисовка счета
-        :param start_x, start_y: - координаты начала блока со счетом (верхний левый угол)
+        :param block: - рамка (прямоугольник), в котором будет сам счет
         :param text_befor: - текст перед счетом
-        :param color_text, color_block: - цвета текста и блока
+        :param color_text: - цвета текста
         :param size: - размер текста
         :param font: - шрифт
-        :param length: - длина одной строки
-        :param height: - высота одной строки
         
         '''
-        b : block.Block = block.Block(start_x, start_y, length, height, color_block)
-        t : text.Text = text.Text(f"{text_before}: {self.value}", (start_x + 5, start_y + (height - size)//2), font, color_text, size)
-        b.draw()
+        t : text.Text = text.Text(f"{text_before}: {self.value}", (block.position[0] + size // 4, block.position[1] + (block.height - size)//2), font, color_text, size)
+        block.draw()
         t.draw()
