@@ -3,12 +3,12 @@ from abstract_button import AbstractButton
 from block import Block
 from text import Text
 
-def change_scene(scene):
-    print("ну типо реализация") #а что с реализацией сцен? 
+#def change_scene(scene):
+#    print("ну типо реализация") #а что с реализацией сцен? 
 
 class SceneButton(AbstractButton):
-    def __init__(self, text_object, block_object, action=None):
-        super().__init__(text_object=text_object, block_object=block_object, action=action)
+    def __init__(self, text_object, block_object, scene=None):
+        super().__init__(text_object=text_object, block_object=block_object, action=scene)
 
     def draw(self):
         if self.block_object:
@@ -17,7 +17,7 @@ class SceneButton(AbstractButton):
             self.text_object.draw()
     
     def do(self):
-        self.action() 
+        change_scene(self.scene)
 
 # ТАк, объясняю как с этим работать (типа документация)
 
