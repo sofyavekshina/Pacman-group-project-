@@ -5,7 +5,7 @@ from raylib import colors
 class Wall:
     """Класс стены уровня
     """
-    def __init__(self, x, y, width = 20, height = 20) -> None:
+    def __init__(self, x, y, width = 32, height = 32) -> None:
         self.x = x
         self.y = y
         self.width = width
@@ -31,12 +31,12 @@ class Walls:
 class AbstarctWallMap(abc.ABC):
     """Абстракция игрового поля
     """
-    def __init__(self) -> None:
+    def __init__(self, x, y, width = 608, height = 704, side_of_square = 32) -> None:
         self.borders = [
-            Wall(20, 95, 410, 5),
-            Wall(20, 100, 5, 400),
-            Wall(20, 500, 410, 5),
-            Wall(425, 100, 5, 400),
+            Wall(x, y, width, side_of_square),
+            Wall(x, y + height - side_of_square, width, side_of_square),
+            Wall(x, y, side_of_square, height),
+            Wall(x + width - side_of_square, y, side_of_square, height),
         ]
         self.walls = [
             Walls(self.borders),
@@ -45,78 +45,74 @@ class AbstarctWallMap(abc.ABC):
     def draw_map(self):
         for walls in self.walls:
             walls.draw_walls()
+    @abc.abstractmethod
+    def get_list_walls(self):
+        pass
 
 class WallMapLevel1(AbstarctWallMap):
     """Всё поле игры в целом
     """
-    def __init__(self) -> None:
+    def __init__(self, x, y) -> None:
         # Границы игрового поля
-        super().__init__()
-
+        super().__init__(x, y, 608, 704, 32)
+        side = 32
         # Верхняя часть игрового поля
         self.upper_part_of_map = [
-            Wall(220, 100, 10, 50),
+            Wall(x + 2*side, y + 2*side, 3*side, 2*side),
+            Wall(x + 6*side, y + 2*side, 2*side, 2*side),
+            Wall(x + 9*side, y + 1*side, 1*side, 3*side),
+            Wall(x + 2*side, y + 2*side, 3*side, 2*side),
+            Wall(x + 11*side, y + 2*side, 2*side, 2*side),
+            Wall(x + 14*side, y + 2*side, 3*side, 2*side),
 
-            Wall(55, 130, 40, 20),
-            Wall(125, 130, 65, 20),
-
-            Wall(355, 130, 40, 20),
-            Wall(260, 130, 65, 20),
-
-            Wall(55, 180, 40, 10),
-            Wall(355, 180, 40, 10),
-
-            Wall(165, 180, 120, 10),
-            Wall(220, 190, 10, 40),
-
-            Wall(25, 220, 70, 50),
-            Wall(355, 220, 70, 50),
-
-            Wall(125, 180, 10, 90),
-            Wall(315, 180, 10, 90),
-            Wall(135, 220, 40, 10),
-            Wall(275, 220, 40, 10),
+            Wall(x + 2*side, y + 5*side, 2*side, 1*side),
+            Wall(x + 7*side, y + 5*side, 5*side, 1*side),
+            Wall(x + 15*side, y + 5*side, 2*side, 1*side),
+            Wall(x + 1*side, y + 7*side, 3*side, 3*side),
+            Wall(x + 15*side, y + 7*side, 3*side, 3*side),
+            Wall(x + 5*side, y + 5*side, 1*side, 5*side),
+            Wall(x + 13*side, y + 5*side, 1*side, 5*side),
+            Wall(x + 6*side, y + 7*side, 2*side, 1*side),
+            Wall(x + 9*side, y + 6*side, 1*side, 2*side),
+            Wall(x + 11*side, y + 7*side, 2*side, 1*side),
         ]
-
+        
         # Комната призраков
         self.ghost_room = [
-            Wall(165, 260, 45, 5),
-            Wall(240, 260, 45, 5),
-            Wall(165, 305, 120, 5),
-            Wall(165, 265, 5, 40),
-            Wall(280, 265, 5, 40),
+            Wall(x + 7*side, y + 9*side, 2*side, 1*side),
+            Wall(x + 10*side, y + 9*side, 2*side, 1*side),
+            Wall(x + 7*side, y + 10*side, 1*side, 1*side),
+            Wall(x + 11*side, y + 10*side, 1*side, 1*side),
+            Wall(x + 7*side, y + 11*side, 5*side, 1*side),
         ]
-
+        
         # Нижняя часть игрового поля
         self.lower_part_of_map = [
-            Wall(25, 300, 70, 50),
-            Wall(355, 300, 70, 50),
-            Wall(125, 300, 10, 50),
-            Wall(315, 300, 10, 50),
+            Wall(x + 1*side, y + 11*side, 3*side, 3*side),
+            Wall(x + 15*side, y + 11*side, 3*side, 3*side),
+            Wall(x + 5*side, y + 11*side, 1*side, 3*side),
+            Wall(x + 13*side, y + 11*side, 1*side, 3*side),
+            Wall(x + 7*side, y + 13*side, 5*side, 1*side),
 
-            Wall(165, 340, 120, 10),
-            Wall(220, 350, 10, 40),
-            Wall(165, 420, 120, 10),
-            Wall(220, 430, 10, 40),
+            Wall(x + 2*side, y + 15*side, 2*side, 1*side),
+            Wall(x + 5*side, y + 15*side, 3*side, 1*side),
+            Wall(x + 9*side, y + 14*side, 1*side, 2*side),
+            Wall(x + 11*side, y + 15*side, 3*side, 1*side),
+            Wall(x + 15*side, y + 15*side, 2*side, 1*side),
 
-            Wall(55, 380, 40, 10),
-            Wall(85, 390, 10, 40),
-            Wall(125, 380, 65, 10),
+            Wall(x + 1*side, y + 17*side, 1*side, 1*side),
+            Wall(x + 3*side, y + 16*side, 1*side, 2*side),
+            Wall(x + 5*side, y + 17*side, 1*side, 2*side),
+            Wall(x + 7*side, y + 17*side, 5*side, 1*side),
+            Wall(x + 13*side, y + 17*side, 1*side, 2*side),
+            Wall(x + 15*side, y + 16*side, 1*side, 2*side),
+            Wall(x + 17*side, y + 17*side, 1*side, 1*side),
 
-            Wall(355, 380, 40, 10),
-            Wall(355, 390, 10, 40),
-            Wall(260, 380, 65, 10),
-
-            Wall(25, 420, 30, 10),
-            Wall(395, 420, 30, 10),
-
-            Wall(125, 420, 10, 40),
-            Wall(55, 460, 135, 10),
-
-            Wall(315, 420, 10, 40),
-            Wall(260, 460, 135, 10),
+            Wall(x + 9*side, y + 18*side, 1*side, 2*side),
+            Wall(x + 2*side, y + 19*side, 6*side, 1*side),
+            Wall(x + 11*side, y + 19*side, 6*side, 1*side),
         ]
-
+        
         self.walls.append(Walls(self.upper_part_of_map))
         self.walls.append(Walls(self.ghost_room))
         self.walls.append(Walls(self.lower_part_of_map))
@@ -125,17 +121,30 @@ class WallMapLevel1(AbstarctWallMap):
         for walls in self.walls:
             walls.draw_walls()
 
-def main():
-    width = 450
-    height = 600
-    wallmap = WallMapLevel1()
-    pyray.init_window(width, height, "Pacman")
-    while not pyray.window_should_close():
-        pyray.begin_drawing()
-        pyray.clear_background(colors.BLACK)
-        wallmap.draw_map()
-        pyray.end_drawing()
-    pyray.close_window()
+    def get_list_walls(self):
+        l =[
+            ["wwwwwwwwwwwwwwwwwww"],
+            ["w........w........w"],
+            ["w.www.ww.w.ww.www.w"],
+            ["w.www.ww.w.ww.www.w"],
+            ["w.................w"],
+            ["w.ww.w.wwwww.w.ww.w"],
+            ["w....w...w...w....w"],
+            ["wwww.www.w.www.wwww"],
+            ["wwww.w.......w.wwww"],
+            ["wwww.w.ww.ww.w.wwww"],
+            ["w......w...w......w"],
+            ["wwww.w.wwwww.w.wwww"],
+            ["wwww.w.......w.wwww"],
+            ["wwww.w.wwwww.w.wwww"],
+            ["w........w........w"],
+            ["w.ww.www.w.www.ww.w"],
+            ["w..w...........w..w"],
+            ["ww.w.w.wwwww.w.w.ww"],
+            ["w....w...w...w....w"],
+            ["w.wwwwww.w.wwwwww.w"],
+            ["w.................w"],
+            ["wwwwwwwwwwwwwwwwwww"],
+            ]
+        return l;
 
-if __name__ == "__main__":
-    main()
