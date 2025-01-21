@@ -38,9 +38,9 @@ class AbstractButton(ABC):
         """
         mouse_position = GetMousePosition()
         return CheckCollisionPointRec(mouse_position,
-        Rectangle(self.block_object.position[0], self.block_object.position[1],
+        [self.block_object.position[0], self.block_object.position[1],
         self.block_object.width,
-        self.block_object.height)) and IsMouseButtonPressed(MOUSE_BUTTON_LEFT)
+        self.block_object.height]) and IsMouseButtonPressed(MOUSE_BUTTON_LEFT)
 
     def get_block(self):
         """
