@@ -4,7 +4,7 @@ from block import Block
 from text import Text
 
 #def change_scene(scene):
-#    print("ну типо реализация") #а что с реализацией сцен? 
+#    print(f"переключение на сцену {scene}") #а что с реализацией сцен? - все будет
 
 class SceneButton(AbstractButton):
     def __init__(self, text_object, block_object, scene=None):
@@ -17,7 +17,7 @@ class SceneButton(AbstractButton):
             self.text_object.draw()
     
     def do(self):
-        change_scene(self.scene)
+        change_scene(self.action)
 
 # ТАк, объясняю как с этим работать (типа документация)
 
