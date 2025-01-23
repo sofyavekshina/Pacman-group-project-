@@ -3,7 +3,7 @@ import random
 import abc
 from raylib import colors
 
-class AbstractObject(abc.ABC):
+class AbstractFood(abc.ABC):
     """Абстракция класса сущности"""
 
     @abc.abstractmethod
@@ -104,7 +104,7 @@ class Seed:
 
         return 10
 
-class AbstractObjectList(abc.ABC):
+class AbstractFoodList(abc.ABC):
     """Абстракция списка сущностей"""
 
     @abc.abstractmethod
@@ -117,26 +117,31 @@ class AbstractObjectList(abc.ABC):
         """
 
         self.n : int = n
-        self.seed_list : list[AbstractObject]
+        self.seed_list : list[AbstractFood]
         self.filename : str
 
     @abc.abstractmethod
-    def get_seeds(self) -> list[AbstractObject]:
+    def get_seeds(self) -> list[AbstractFood]:
         """Получение списка сущностей
 
         Returns:
-            list[AbstractObject]: Список сущностей
+            list[AbstractFood]: Список сущностей
         """
 
     @abc.abstractmethod
-    def delete_seed(self, seed : AbstractObject) -> None:
+    def delete_seed(self, seed : AbstractFood) -> None:
         """Удаление сущности
 
         Args:
-            Seed (AbstractObject): Сущность, которую необходимо удалить
+            Seed (AbstractFood): Сущность, которую необходимо удалить
         """
 
-class SeedList(AbstractObjectList):
+    @abc.abstractmethod
+    def draw(self) -> None:
+        """отрисовка зерен"""
+        
+
+class SeedList(AbstractFoodList):
     """Реализация списка зёрен"""
 
     def __init__(self, n : int, filename : str) -> None:
@@ -148,9 +153,9 @@ class SeedList(AbstractObjectList):
         """
 
         self.n : int = n
-        self.seed_list : list[AbstractObject] = []
+        self.seed_list : list[AbstractFood] = []
         self.filename : str = filename
-        for line in random.sample(range(1, 328), self.n):
+        for line in random.sample(range(1, 324), self.n):
             x_new : int
             y_new : int
             with open('seed_coordinates.txt', 'r') as file:
@@ -158,20 +163,25 @@ class SeedList(AbstractObjectList):
                 x_new, y_new = map(int, lines[line - 1].strip().split(', '))
                 self.seed_list.append(Seed(x_new, y_new, filename))
 
-    def get_seeds(self) -> list[AbstractObject]:
+    def get_seeds(self) -> list[AbstractFood]:
         """Получение списка зёрен
 
         Returns:
-            list[AbstractObject]: Список зёрен
+            list[AbstractFood]: Список зёрен
         """
 
         return self.seed_list
 
-    def delete_seed(self, seed : AbstractObject) -> None:
+    def delete_seed(self, seed : AbstractFood) -> None:
         """Удаление зерна
 
         Args:
-            Seed (AbstractObject): Зерно, которое необходимо удалить
+            Seed (AbstractFood): Зерно, которое необходимо удалить
         """
 
         self.seed_list.remove(seed)
+
+    def draw(self) -> None:
+        """отрисовка зерен"""
+        for seed in self.seed_list:
+            seed.draw()
