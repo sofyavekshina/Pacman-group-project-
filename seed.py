@@ -52,7 +52,7 @@ class AbstractFood(abc.ABC):
             int: количество очков
         """
 
-class Seed:
+class Seed(AbstractFood):
     """Реализация зерна"""
 
     def __init__(self, x : int, y : int, filename : str) -> None:
