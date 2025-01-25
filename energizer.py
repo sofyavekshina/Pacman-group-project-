@@ -2,7 +2,8 @@ import pyray
 import random
 import abc
 from raylib import colors
-
+from seed import *
+'''
 class AbstractFood(abc.ABC):
     """Абстракция класса сущности"""
 
@@ -50,12 +51,16 @@ class AbstractFood(abc.ABC):
         Returns:
             int: количество очков
         """
-
+'''
 class Energizer(AbstractFood):
     """Реализация энерджайзера"""
 
     def __init__(self, x: int, y: int, filename: str) -> None:
-        super().__init__(x, y, filename)
+        self.filename : str = filename
+        self.image : pyray.Image = pyray.load_image(self.filename)
+        self.texture : pyray.Texture = pyray.load_texture_from_image(self.image)
+        self.rect : pyray.Rectangle = pyray.Rectangle(x, y, self.image.width, self.image.height)
+
 
     def __eq__(self, other) -> bool:
         """Сравнение двух зёрен
@@ -97,7 +102,7 @@ class Energizer(AbstractFood):
         """
 
         return 50
-
+'''
 class AbstractFoodList(abc.ABC):
     """Абстракция списка сущностей"""
 
@@ -132,7 +137,7 @@ class AbstractFoodList(abc.ABC):
     @abc.abstractmethod
     def draw(self) -> None:
         """Отрисовка сущностей"""
-
+'''
 class EnergizerList(AbstractFoodList):
     """Реализация списка энерджайзеров"""
 
