@@ -9,25 +9,25 @@ from history import History
 
 
 class RecordsTable(AbstractScene):
-    def __init__(self):
+    def __init__(self, history : History):
         AbstractScene.__init__(self)
-        self.history = History()
+        self.history = history
 
-      
-        self.add_structures(Text("Records", position=(175, 50), size=48, color=colors.WHITE))
-        self.add_structures(Text("Time", position=(190, 100), size=32, color=colors.WHITE))
-
-       
+        self.add_structures(Block(96, 96, 608, 96))
+        self.add_structures(Text("Records:", position=(265, 115), size=64, color=colors.WHITE))
+        self.add_structures(Block(96, 256, 608, 32))
+        self.add_structures(Text("Score", position=(128, 260), size=25, color=colors.WHITE))
+        self.add_structures(Text("Time", position=(430, 260), size=25, color=colors.WHITE))
         self.add_button(SceneButton(
-            text_object=Text("Menu", position=(200, 500), size=48, color=colors.WHITE),
-            block_object=Block(187, 480, 150, 60, color=colors.DARKBLUE),
+            text_object=Text("Menu", position=(335, 690), size=50, color=colors.WHITE),
+            block_object=Block(256, 672, 288, 80, color=colors.DARKBLUE),
             scene=1  
         ))
 
-        
+        '''
         scores = self.history.get_score(10)
         times = self.history.get_time(10)   
-
+        
         for i in range(len(scores)):
             # Текст очков
             self.add_structures(Text(
@@ -44,6 +44,7 @@ class RecordsTable(AbstractScene):
                 size=24,
                 color=colors.WHITE
             ))
+        '''
 
     def check_buttons(self):
         # Проверка кликов по кнопкам
@@ -53,3 +54,4 @@ class RecordsTable(AbstractScene):
 
     def draw(self):
         AbstractScene.draw(self) 
+        self.history.draw(5, 96, 320)
