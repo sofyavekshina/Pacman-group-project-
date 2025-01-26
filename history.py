@@ -1,21 +1,27 @@
 from abc import ABC, abstractmethod
-import datetime
+from datetime import *
 import pyray
 from raylib import colors
 import text
 import block
-def find_place (list : list[int | float], data : int | float) -> int:
+def find_place (list : list[int | float], time_list : list, data : int | float, data_time) -> int:
     '''функция, которая находит место (индекс) новому значению в старом списке так, чтобы список оставался по убыванию'''
-    if len(list) == 0 or data >= list[0]: return 0
+    if len(list) == 0 or data > list[0] or (data == list[0] and data_time <= time_list[0]): return 0
     if data <= list[-1]: return len(list)
     r : int = len(list)
     l : int = 0
     while r - l > 1:
         m : int = (r + l) // 2
-        if data >= list[m]:
-            r = m
+        if data != list[m]:
+            if data > list[m]:
+                r = m
+            else:
+                l = m
         else:
-            l = m
+            if data_time < time_list[m]:
+                r = m
+            else:
+                l = m
     return r
 
 class AbstractHistory(ABC):
@@ -28,7 +34,7 @@ class AbstractHistory(ABC):
         self.time_list : list[datetime.time] = []
 
     @abstractmethod
-    def add (self, data : any, time : datetime.time) -> None:
+    def add (self, data : any, data_time : datetime.time) -> None:
         '''Добавление данного кол-ва очков в таблицу за данное время'''
         pass
 
@@ -53,13 +59,13 @@ class AbstractHistory(ABC):
 
 class History(AbstractHistory):
     '''класс истории'''
-    def add (self, data : int, time : datetime.time) -> None:
+    def add (self, data : int, data_time : datetime.time) -> None:
         '''Добавление данного кол-ва очков в таблицу за данное время'''
-        index : int = find_place(self.score_list, data)
+        index : int = find_place(self.score_list, self.time_list, data, data_time)
         self.score_list.insert(index, data)
-        self.time_list.insert(index, time)
+        self.time_list.insert(index, data_time)
 
-    def draw(self, count, start_x : int, start_y : int, color_text = colors.WHITE, color_block = colors.GRAY, size : int = 20, font = None, length : int = 608, height : int = 32) -> None:
+    def draw(self, count, start_x : int, start_y : int, color_text = colors.WHITE, color_block = colors.LIGHTGRAY, size : int = 20, font = None, length : int = 608, height : int = 32) -> None:
         '''отрисовка истории - первые count значений
         :param start_x, start_y: - координаты начала списка (верзний левый угол)
         :param color_text, color_block: - цвета текста и блока
@@ -69,6 +75,8 @@ class History(AbstractHistory):
         :param height: - высота одной строки
         '''
         x, y = start_x, start_y
+        if len(self.score_list) < count: 
+            count = len(self.score_list)
         for i in range(count):
             b : block.Block = block.Block(x, y, length, height, color_block)
             t_score : text.Text = text.Text(f"{self.score_list[i]}", (x + height, y + (height - size)//2), font, color_text, size)
