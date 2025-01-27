@@ -1,3 +1,4 @@
+from exit_scene import ExitScene
 from game_over_scene import GameOverScene
 from game_scene import GameScene
 from main_menu_scene import SceneMenu
@@ -16,7 +17,8 @@ class Game:
             SceneMenu(),
             GameScene(),
             GameOverScene(),
-            RecordsTable()
+            RecordsTable(),
+            ExitScene()
         ]
         self.scene = self.scenes[0]
 
