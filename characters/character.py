@@ -1,9 +1,10 @@
 from .core import Entity
 import pyray
-from .field import CELL_SIZE, Field, WALL
+#from .field import Field, WALL
 
 CHARACTER_SPEED = 70
-
+CELL_SIZE = 32
+WALL = 'w'
 class Character(Entity):
   '''Класс персонажа'''
 
@@ -11,9 +12,9 @@ class Character(Entity):
   y : float
   direction_x : int #-1, 0, 1
   direction_y : int #-1, 0, 1
-  field : Field
+  field : list[list[str]]
 
-  def __init__(self, x : float, y : float, field : Field):
+  def __init__(self, x : float, y : float, field  : list[list[str]]):
     self.x = x
     self.y = y
     self.direction_x = 0
@@ -31,10 +32,10 @@ class Character(Entity):
       for j in range(2):
         new_x = self.x + dt * direction_x * CHARACTER_SPEED + i * (character_size - 1)
         new_y = self.y + dt * direction_y * CHARACTER_SPEED + j * (character_size - 1)
-
+        
         new_cell_x = int(new_x // CELL_SIZE)
         new_cell_y = int(new_y // CELL_SIZE)
-
-        if self.field.plan[new_cell_y][new_cell_x] == WALL:
+        print(new_cell_x, new_cell_y)
+        if self.field[new_cell_y][new_cell_x] == WALL:
           return False
     return True

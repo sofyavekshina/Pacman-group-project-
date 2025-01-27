@@ -1,9 +1,9 @@
 from .character import Character, CHARACTER_SPEED
-from .field import Field, OFFSET
+#from .field import Field, OFFSET
 import pyray
-
+CELL_SIZE = 32
 PACMAN_SIZE = 22
-
+OFFSET = CELL_SIZE * 3
 class Pacman(Character):
 
   def draw(self):

@@ -1,19 +1,19 @@
 from .character import Character, CHARACTER_SPEED
 from .pacman import Character, Pacman
-from .field import CELL_SIZE, Field, OFFSET
+#from .field import CELL_SIZE, Field, OFFSET
 import pyray
 from .colors import BLINKY_COLOR, PINKY_COLOR, INKY_COLOR, CLYDE_COLOR
 from random import randint
-
+CELL_SIZE = 32
 GHOST_SIZE = 22
-
+OFFSET = CELL_SIZE * 3
 class Ghost(Character):
   '''Общий класс приведений'''
   pacman: Pacman
   color : tuple
   fear_mode: bool
 
-  def __init__(self, x : float, y : float, field : Field, pacman: Pacman, color: tuple, fear_mode: bool = False):
+  def __init__(self, x : float, y : float, field : list[list[str]], pacman: Pacman, color: tuple, fear_mode: bool = False):
     super().__init__(x, y, field)
     self.pacman = pacman
     self.color = color
@@ -73,7 +73,7 @@ class Ghost(Character):
 
 class Blinky(Ghost):
   '''Класс красного приведения'''
-  def __init__(self, x : float, y : float, field : Field, pacman: Pacman):
+  def __init__(self, x : float, y : float, field : list[list[str]], pacman: Pacman):
     super().__init__(x, y, field, pacman, BLINKY_COLOR)
 
   def target(self):
@@ -82,7 +82,7 @@ class Blinky(Ghost):
 
 class Pinky(Ghost):
   '''Класс розового приведения'''
-  def __init__(self, x : float, y : float, field : Field, pacman: Pacman):
+  def __init__(self, x : float, y : float, field : list[list[str]], pacman: Pacman):
     super().__init__(x, y, field, pacman, PINKY_COLOR)
 
   def target(self):
@@ -91,7 +91,7 @@ class Pinky(Ghost):
 
 class Inky(Ghost):
   '''Класс голубого приведения'''
-  def __init__(self, x : float, y : float, field : Field, pacman: Pacman):
+  def __init__(self, x : float, y : float, field : list[list[str]], pacman: Pacman):
     super().__init__(x, y, field, pacman, INKY_COLOR)
 
   def target(self):
@@ -104,7 +104,7 @@ class Inky(Ghost):
 
 class Clyde(Ghost):
   '''Класс зеленого/оранжевого приведения'''
-  def __init__(self, x : float, y : float, field : Field, pacman: Pacman):
+  def __init__(self, x : float, y : float, field : list[list[str]], pacman: Pacman):
     super().__init__(x, y, field, pacman, CLYDE_COLOR)
     self.random = randint(1, 3);
 
