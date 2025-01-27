@@ -160,7 +160,7 @@ class EnergizerList(AbstractFoodList):
                 x_new, y_new = map(int, lines[line - 1].strip().split(', '))
                 self.energizer_list.append(Energizer(x_new, y_new, filename))
 
-    def get_energizers(self) -> list[AbstractFood]:
+    def get_seeds(self) -> list[AbstractFood]:
         """Получение списка энерджайзеров
 
         Returns:
@@ -169,7 +169,7 @@ class EnergizerList(AbstractFoodList):
 
         return self.energizer_list
 
-    def delete_energizer(self, energizer: AbstractFood) -> None:
+    def delete_seed(self, energizer: AbstractFood) -> None:
         """Удаление энерджайзера
 
         Args:
