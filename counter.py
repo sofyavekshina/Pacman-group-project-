@@ -6,11 +6,14 @@ class Counter:
     '''класс счетчик
     start_value - изначальньное значение
     value - текущее значение
+    label - текст
     '''
-    def __init__(self, start_value : int | float) -> None:
+    def __init__(self, start_value : int | float, label: str, block: block.Block) -> None:
         self.value : int | float = start_value
         self.start_value : int | float = start_value
-    
+        self.label = label
+        self.block = block
+
     def reset(self) -> None:
         '''сброс текущего значения до начального'''
         self.value = self.start_value
@@ -22,7 +25,7 @@ class Counter:
     def get(self) -> int | float: 
         return self.value
     
-    def draw(self, block : block.Block = block.Block(0, 0, 608, 32, colors.GRAY), text_before : str = '', color_text = colors.WHITE, size : int = 20, font = None, ) -> None:
+    def draw(self, color_text = colors.WHITE, size : int = 20, font = None, ) -> None:
         '''отрисовка счета
         :param block: - рамка (прямоугольник), в котором будет сам счет
         :param text_befor: - текст перед счетом
@@ -31,6 +34,8 @@ class Counter:
         :param font: - шрифт
         
         '''
-        t : text.Text = text.Text(f"{text_before}: {self.value}", (block.position[0] + size // 4, block.position[1] + (block.height - size)//2), font, color_text, size)
-        block.draw()
+        t: text.Text = text.Text(f"{self.label}: {self.value}", (
+        self.block.position[0] + size // 4, self.block.position[1] + (self.block.height - size) // 2), font, color_text,
+                                 size)
+        self.block.draw()
         t.draw()

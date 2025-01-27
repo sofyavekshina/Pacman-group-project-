@@ -13,14 +13,14 @@ class Game:
         return cls.__instance
 
     def __init__(self):
-        self.scenes = [
-            SceneMenu(),
-            GameScene(),
-            GameOverScene(),
-            RecordsTable(),
-            ExitScene()
-        ]
-        self.scene = self.scenes[0]
+        if not hasattr(self, "scenes") :
+            self.scenes = [
+                SceneMenu(),
+                GameScene(),
+                GameOverScene(),
+                RecordsTable(),
+                ExitScene()
+            ]
 
     def set_scene(self, scene):
         self.scene = scene

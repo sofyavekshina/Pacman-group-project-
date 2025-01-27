@@ -19,14 +19,14 @@ class GameOverScene(AbstractScene):
         self.add_button(SceneButton(
             text_object=Text("Again", position=(11 * 16, 472), size=48, color=colors.WHITE),
             block_object=Block(3 * 32, 14 * 32, 288, 3 * 32, color=colors.DARKBLUE),
-            scene=2
+            scene=1
         ))
 
         # Создание кнопки "Меню"
         self.add_button(SceneButton(
             text_object=Text("Menu", position=(31 * 16, 472), size=48, color=colors.WHITE),
             block_object=Block(13 * 32, 14 * 32, 288, 3 * 32, color=colors.DARKBLUE),
-            scene=1
+            scene=0
         ))
 
 

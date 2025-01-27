@@ -1,6 +1,10 @@
+from raylib import colors
+
+import block
 from abstract_scene import AbstractScene
 from characters.ghost import Blinky, Pinky, Inky, Clyde
 from characters.pacman import Pacman
+from counter import Counter
 from energizer import Energizer, EnergizerList
 from seed import SeedList
 from wall import WallMapLevel1
@@ -12,7 +16,7 @@ class GameScene(AbstractScene):
         AbstractScene.__init__(self)
 
         field = WallMapLevel1(3 * 32, 3 * 32)
-        pacman = Pacman(9 * 32, 16 * 32, field.get_list_walls())
+        pacman = Pacman(9 * 32, 16 * 32, field.get_list_walls(), 3, 1.5)
 
         self.add_structures(field)
         self.add_structures(SeedList(323, 'textures\\seed.jpg'))
@@ -23,6 +27,9 @@ class GameScene(AbstractScene):
         self.add_structures(Pinky(9 * 32, 10 * 32, field.get_list_walls(), pacman))
         self.add_structures(Inky(10 * 32, 10 * 32, field.get_list_walls(), pacman))
         self.add_structures(Clyde(8 * 32, 10 * 32, field.get_list_walls(), pacman))
+
+        self.health_counter = Counter(3, "hp", block.Block(0, 0, 608, 32, (0, 0, 0, 0)))
+        self.add_structures(self.health_counter)
 
     def draw(self):
         AbstractScene.draw(self)

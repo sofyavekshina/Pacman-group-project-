@@ -1,5 +1,5 @@
 from .character import Character, CHARACTER_SPEED
-from .pacman import Character, Pacman
+from .pacman import Character, Pacman, PACMAN_SIZE
 #from .field import CELL_SIZE, Field, OFFSET
 import pyray
 from .colors import BLINKY_COLOR, PINKY_COLOR, INKY_COLOR, CLYDE_COLOR
@@ -34,6 +34,11 @@ class Ghost(Character):
   def update(self, dt : float):
     '''Обновить позицию приведения'''
     if not self.fear_mode:
+      ghost_rec = pyray.Rectangle(OFFSET + self.x, OFFSET + self.y, GHOST_SIZE, GHOST_SIZE)
+      pacman_rec = pyray.Rectangle(OFFSET + self.pacman.x, OFFSET + self.pacman.y, PACMAN_SIZE, PACMAN_SIZE)
+      if pyray.check_collision_recs(ghost_rec, pacman_rec):
+        self.pacman.damage()
+
       min_dist_to_pacman : float = 1e9 #Просто большое число, гарантированно больше, чем расстояние до пакмана.
       min_dist_to_pacman_y = 0
       min_dist_to_pacman_x = 0
