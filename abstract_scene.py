@@ -1,12 +1,19 @@
+import re
+from re import Pattern
+
 import pyray
 from raylib import colors
 from abc import *
 from abstract_button import AbstractButton
 from button import *
+from characters.core import Entity
 from counter import Counter
 from block import Block
 from text import Text
 from history import History
+from wall import AbstarctWallMap
+
+
 class AbstractScene(ABC):
     '''абстрактный класс сцены'''
     def __init__ (self, width : int = 800, height : int = 896, background_color = colors.BLACK) -> None:
@@ -36,4 +43,8 @@ class AbstractScene(ABC):
         for button in self.buttons:
             button.draw()
         for struct in self.structures:
-            struct.draw()
+            # поиск всех методов отрисовки
+            # ооп 🔥
+            draw_methods = [getattr(struct, name) for name in dir(struct) if callable(getattr(struct, name)) and re.search(".*draw.*", name)]
+            for method in draw_methods:
+                method()
