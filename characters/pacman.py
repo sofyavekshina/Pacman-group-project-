@@ -36,6 +36,24 @@ class Pacman(Character):
       self.x += dt * self.direction_x * CHARACTER_SPEED
       self.y += dt * self.direction_y * CHARACTER_SPEED
 
+    from game import Game
+    pacman_rec = pyray.Rectangle(OFFSET + self.x, OFFSET + self.y, PACMAN_SIZE, PACMAN_SIZE)
+    removed_seeds = []
+    for seed in Game().scene.seed_list.get_seeds():
+      if pyray.check_collision_recs(pacman_rec, seed.get_rect()):
+        removed_seeds.append(seed)
+        Game().scene.score_counter.add(seed.get_bonus())
+    for seed in removed_seeds:
+      Game().scene.seed_list.delete_seed(seed)
+
+    removed_energizers = []
+    for energ in Game().scene.energizer_list.get_seeds():
+      if pyray.check_collision_recs(pacman_rec, energ.get_rect()):
+        removed_energizers.append(energ)
+        Game().scene.score_counter.add(energ.get_bonus())
+    for energ in removed_energizers:
+      Game().scene.energizer_list.delete_seed(energ)
+
   def damage(self):
     from game import Game
     if time.time() - self.last_damage_time > self.damage_cooldown:

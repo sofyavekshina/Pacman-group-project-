@@ -19,8 +19,11 @@ class GameScene(AbstractScene):
         pacman = Pacman(9 * 32, 16 * 32, field.get_list_walls(), 3, 1.5)
 
         self.add_structures(field)
-        self.add_structures(SeedList(323, 'textures\\seed.jpg'))
-        self.add_structures(EnergizerList(4, 'textures\\energizer.jpg'))
+
+        self.seed_list = SeedList(323, 'textures\\seed.jpg')
+        self.energizer_list = EnergizerList(4, 'textures\\energizer.jpg')
+        self.add_structures(self.seed_list)
+        self.add_structures(self.energizer_list)
 
         self.add_structures(pacman)
         self.add_structures(Blinky(9 * 32, 8 * 32, field.get_list_walls(), pacman))
@@ -29,7 +32,9 @@ class GameScene(AbstractScene):
         self.add_structures(Clyde(8 * 32, 10 * 32, field.get_list_walls(), pacman))
 
         self.health_counter = Counter(3, "hp", block.Block(0, 0, 608, 32, (0, 0, 0, 0)))
+        self.score_counter = Counter(0, "score", block.Block(0, 36, 608, 32, (0, 0, 0, 0)))
         self.add_structures(self.health_counter)
+        self.add_structures(self.score_counter)
 
     def draw(self):
         AbstractScene.draw(self)
