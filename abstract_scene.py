@@ -5,7 +5,7 @@ import pyray
 from raylib import colors
 from abc import *
 from abstract_button import AbstractButton
-from button import *
+from button import AbstractButton
 from characters.core import Entity
 from counter import Counter
 from block import Block
@@ -27,10 +27,11 @@ class AbstractScene(ABC):
         self.width = width
         self.height = height
         self.background_color = background_color
-    @abstractmethod
     def check_buttons(self):
         '''проверка всех кнопок сцены, нажата ли они и выполнение соответсвующих действий'''
-        pass
+        for button in self.buttons:
+            if button.is_clicked():
+                button.do()
     def add_button(self, button : AbstractButton) -> None:
         '''добавление кнопки на сцену'''
         self.buttons.append(button)
@@ -48,3 +49,7 @@ class AbstractScene(ABC):
             draw_methods = [getattr(struct, name) for name in dir(struct) if callable(getattr(struct, name)) and re.search(".*draw.*", name)]
             for method in draw_methods:
                 method()
+    def update(self, dt):
+        for struct in self.structures:
+            if isinstance(struct, Entity):
+                struct.update(dt)

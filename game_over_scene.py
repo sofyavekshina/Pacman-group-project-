@@ -29,11 +29,6 @@ class GameOverScene(AbstractScene):
             scene=1
         ))
 
-    def check_buttons(self):
-        # Проверка клика по кнопкам
-        for button in self.buttons:
-            if button.is_clicked():
-                button.do()
 
     def draw(self):
         AbstractScene.draw(self)

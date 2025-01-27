@@ -15,9 +15,10 @@ class SceneButton(AbstractButton):
             self.block_object.draw()
         if self.text_object:
             self.text_object.draw()
-    
+
     def do(self):
-        change_scene(self.action)
+        from game import Game
+        Game().set_scene_index(self.action)
 
 # ТАк, объясняю как с этим работать (типа документация)
 

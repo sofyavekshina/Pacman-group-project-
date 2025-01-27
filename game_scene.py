@@ -24,13 +24,6 @@ class GameScene(AbstractScene):
         self.add_structures(Inky(10 * 32, 10 * 32, field.get_list_walls(), pacman))
         self.add_structures(Clyde(8 * 32, 10 * 32, field.get_list_walls(), pacman))
 
-
-
-    def check_buttons(self):
-        for button in self.buttons:
-            if button.is_clicked():
-                button.do()
-
     def draw(self):
         AbstractScene.draw(self)
 

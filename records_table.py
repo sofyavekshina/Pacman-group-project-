@@ -9,9 +9,9 @@ from history import History
 
 
 class RecordsTable(AbstractScene):
-    def __init__(self, history : History):
+    def __init__(self):
         AbstractScene.__init__(self)
-        self.history = history
+        self.history = History()
 
         self.add_structures(Block(96, 96, 608, 96))
         self.add_structures(Text("Records:", position=(265, 115), size=64, color=colors.WHITE))
@@ -46,11 +46,6 @@ class RecordsTable(AbstractScene):
             ))
         '''
 
-    def check_buttons(self):
-        # Проверка кликов по кнопкам
-        for button in self.buttons:
-            if button.is_clicked():
-                button.do()
 
     def draw(self):
         AbstractScene.draw(self) 
