@@ -2,7 +2,7 @@ from .character import Character, CHARACTER_SPEED
 from .pacman import Character, Pacman
 #from .field import CELL_SIZE, Field, OFFSET
 import pyray
-from .colors import BLINKY_COLOR, PINKY_COLOR, INKY_COLOR, CLYDE_COLOR
+from .colors import BLINKY_COLOR, PINKY_COLOR, INKY_COLOR, CLYDE_COLOR, FEAR_COLOR
 from random import randint
 CELL_SIZE = 32
 GHOST_SIZE = 22
@@ -25,7 +25,10 @@ class Ghost(Character):
 
   def draw(self):
     '''Отрисовка приведения'''
-    pyray.draw_rectangle(int(OFFSET + self.x), int(OFFSET + self.y), GHOST_SIZE, GHOST_SIZE, self.color)
+    if not self.fear_mode:
+      pyray.draw_rectangle(int(OFFSET + self.x), int(OFFSET + self.y), GHOST_SIZE, GHOST_SIZE, self.color)
+    else:
+      pyray.draw_rectangle(int(OFFSET + self.x), int(OFFSET + self.y), GHOST_SIZE, GHOST_SIZE, FEAR_COLOR)
 
   def change_mode(self):
     '''Поменять режим страха вкл/выкл'''
