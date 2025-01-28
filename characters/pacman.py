@@ -1,6 +1,7 @@
 from .character import Character, CHARACTER_SPEED
 #from .field import Field, OFFSET
 import pyray
+from .colors import PACMAN_COLOR
 CELL_SIZE = 32
 PACMAN_SIZE = 22
 OFFSET = CELL_SIZE * 3
@@ -8,7 +9,7 @@ class Pacman(Character):
 
   def draw(self):
     '''Отрисовка пакмана'''
-    pyray.draw_circle(int(OFFSET + self.x + PACMAN_SIZE // 2), int(OFFSET + self.y + PACMAN_SIZE // 2), PACMAN_SIZE // 2, (255, 195, 18, 255))
+    pyray.draw_circle(int(OFFSET + self.x + PACMAN_SIZE // 2), int(OFFSET + self.y + PACMAN_SIZE // 2), PACMAN_SIZE // 2, PACMAN_COLOR)
 
   def update(self, dt : float):
     '''Обновление позиции пакмана'''

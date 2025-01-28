@@ -19,9 +19,10 @@ def main() -> None:
         dt = time.time() - last_update_time
         last_update_time = time.time()
         pyray.begin_drawing()
-        function.SCENE.check(dt)
         function.SCENE.draw()
         pyray.end_drawing()
+        if function.SCENE.check(dt) == 'exit': 
+            break
     pyray.close_window()
 if __name__ == "__main__":
     main()

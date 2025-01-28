@@ -5,6 +5,7 @@ from button import *
 from block import Block
 from text import Text
 from abstract_scene import AbstractScene
+from characters.colors import BLINKY_COLOR, PINKY_COLOR, CLYDE_COLOR, INKY_COLOR, PACMAN_COLOR
 class SceneMenu(AbstractScene):
     def __init__ (self) -> None:
         super().__init__()
@@ -17,11 +18,11 @@ class SceneMenu(AbstractScene):
         self.structures = [
             Block(3 * 32, 3 * 32, 19 * 32, 6 * 32),
             Text("Pacman", [6 * 32, 4 * 32], None, colors.WHITE, 4 * 32),
-            Block(7 * 32, 11 * 32, 32, 32, colors.YELLOW),
-            Block(11 * 32, 11 * 32, 32, 32, colors.RED),
-            Block(13 * 32, 11 * 32, 32, 32, colors.SKYBLUE),
-            Block(15 * 32, 11 * 32, 32, 32, colors.PINK),
-            Block(17 * 32, 11 * 32, 32, 32, colors.ORANGE),
+            Block(7 * 32, 11 * 32, 32, 32, PACMAN_COLOR),
+            Block(11 * 32, 11 * 32, 32, 32, BLINKY_COLOR),
+            Block(13 * 32, 11 * 32, 32, 32, CLYDE_COLOR),
+            Block(15 * 32, 11 * 32, 32, 32, PINKY_COLOR),
+            Block(17 * 32, 11 * 32, 32, 32, INKY_COLOR),
             ]
     def check(self, dt) -> None:
         '''проверка всех кнопок сцены, нажата ли они и выполнение соответсвующих действий'''

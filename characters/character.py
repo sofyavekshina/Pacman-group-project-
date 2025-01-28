@@ -35,7 +35,6 @@ class Character(Entity):
         
         new_cell_x = int(new_x // CELL_SIZE)
         new_cell_y = int(new_y // CELL_SIZE)
-        print(new_cell_x, new_cell_y)
         if self.field[new_cell_y][new_cell_x] == WALL:
           return False
     return True
