@@ -1,5 +1,10 @@
 # Packman_group1
 
+## Запуск игры
+```
+python main.py
+```
+
 
 
 ## Getting started
@@ -34,8 +39,13 @@ git pull origin main
 ```
 ## Метрики проекта
 ```
-Размер туннеля - 30 пикселей
-Размер персонажа и врагов - 20-25 пикселей
-Размер зерна - 10-15 пикселей
-Размер игрового окна - 450x600 пикселей
+https://docs.google.com/spreadsheets/d/1gN2f-lzgJosh4HdUfAMAkYU_ys_om7GUkEivuXzrpZ4/edit?usp=sharing
+
+А также полезная информация
+```
+
+## Важное послесловие
+
+```
+Не назначайте меня больше тимлидом :(
 ```
