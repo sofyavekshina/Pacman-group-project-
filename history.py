@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-from datetime import *
+from datetime import datetime
 import pyray
 from raylib import colors
 import text
@@ -31,10 +31,10 @@ class AbstractHistory(ABC):
             time_list - список времени, за time_list[i] секунд или минут было набрано score_list[i] очков
         '''
         self.score_list : list[any] = []
-        self.time_list : list[datetime.time] = []
+        self.time_list : list[datetime] = []
 
     @abstractmethod
-    def add (self, data : any, data_time : datetime.time) -> None:
+    def add (self, data : any, data_time : datetime) -> None:
         '''Добавление данного кол-ва очков в таблицу за данное время'''
         pass
 
@@ -47,7 +47,7 @@ class AbstractHistory(ABC):
         '''возвращает первые <count> значений из score_list'''
         return self.score_list[:count]
     
-    def get_time (self, count : int) -> list[datetime.time]:
+    def get_time (self, count : int) -> list[datetime]:
         '''возвращает первые <count> значений из time_list'''
         return self.time_list[:count]
 
@@ -59,7 +59,7 @@ class AbstractHistory(ABC):
 
 class History(AbstractHistory):
     '''класс истории'''
-    def add (self, data : int, data_time : datetime.time) -> None:
+    def add (self, data : int, data_time : datetime) -> None:
         '''Добавление данного кол-ва очков в таблицу за данное время'''
         index : int = find_place(self.score_list, self.time_list, data, data_time)
         self.score_list.insert(index, data)
@@ -80,7 +80,7 @@ class History(AbstractHistory):
         for i in range(count):
             b : block.Block = block.Block(x, y, length, height, color_block)
             t_score : text.Text = text.Text(f"{self.score_list[i]}", (x + height, y + (height - size)//2), font, color_text, size)
-            t_time : text.Text = text.Text(f"{self.time_list[i].minute} min. {self.time_list[i].second} sec.", (x + height + length // 2, y + (height - size)//2), font, color_text, size)
+            t_time : text.Text = text.Text(f"{self.time_list[i].seconds // 60} min. {self.time_list[i].seconds % 60} sec.", (x + height + length // 2, y + (height - size)//2), font, color_text, size)
             b.draw()
             t_score.draw()
             t_time.draw()

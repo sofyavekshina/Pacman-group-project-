@@ -2,7 +2,7 @@ from raylib import *
 from abstract_button import AbstractButton
 from block import Block
 from text import Text
-
+import function
 #def change_scene(scene):
 #    print(f"переключение на сцену {scene}") #а что с реализацией сцен? - все будет
 
@@ -17,7 +17,7 @@ class SceneButton(AbstractButton):
             self.text_object.draw()
     
     def do(self):
-        change_scene(self.action)
+        function.change_scene(self.action)
 
 # ТАк, объясняю как с этим работать (типа документация)
 

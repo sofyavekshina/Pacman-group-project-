@@ -21,7 +21,7 @@ class AbstractScene(ABC):
         self.height = height
         self.background_color = background_color
     @abstractmethod
-    def check(self):
+    def check(self, dt):
         '''проверка состояния сцены'''
         pass
     def add_button(self, button : AbstractButton) -> None:

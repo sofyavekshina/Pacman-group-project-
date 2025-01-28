@@ -5,7 +5,6 @@ from button import *
 from block import Block
 from text import Text
 from abstract_scene import AbstractScene
-
 class SceneMenu(AbstractScene):
     def __init__ (self) -> None:
         super().__init__()
@@ -24,7 +23,7 @@ class SceneMenu(AbstractScene):
             Block(15 * 32, 11 * 32, 32, 32, colors.PINK),
             Block(17 * 32, 11 * 32, 32, 32, colors.ORANGE),
             ]
-    def check(self) -> None:
+    def check(self, dt) -> None:
         '''проверка всех кнопок сцены, нажата ли они и выполнение соответсвующих действий'''
         for button in self.buttons:
             if button.is_clicked():

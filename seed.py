@@ -95,7 +95,7 @@ class Seed(AbstractFood):
         """Отрисовка зерна"""
 
         #pyray.draw_texture(self.texture, int(self.rect.x), int(self.rect.y), colors.WHITE)
-        pyray.draw_rectangle(int(self.rect.x), int(self.rect.y), 10, 10, colors.WHITE)
+        pyray.draw_rectangle(int(self.rect.x), int(self.rect.y), 5, 5, colors.WHITE)
 
     def get_bonus(self) -> int:
         """Получение очков за съеденное зерно

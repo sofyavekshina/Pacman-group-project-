@@ -3,16 +3,16 @@ from raylib import colors
 from abc import *
 from abstract_scene import AbstractScene
 from characters.pacman import Pacman
-from characters.ghost import Inky, Blinky, Clyde, Pinky
+from characters.ghost import Inky, Blinky, Clyde, Pinky, Ghost
 from wall import AbstarctWallMap, WallMapLevel1
 from counter import Counter
 from seed import SeedList
 from energizer import EnergizerList
 import time
-import datetime
+from datetime import datetime
 from block import Block
 from history import History
-
+import function
 START_FEAR_TIME : time = time.time()
 
 class GameMap():
@@ -25,7 +25,6 @@ class GameMap():
         self.energizers : EnergizerList
         self.health_counter : Counter
         self.score_counter : Counter
-        self.start_time : time
     @abstractmethod
     def restart(self) -> None:
         '''перезапуск после смерти'''
@@ -50,7 +49,6 @@ class GameMapLevel1(GameMap):
             Clyde(8 * 32, 10 * 32, self.walls.get_list_walls(), self.pacman), 
             ]        
         self.seeds = SeedList(323, 'textures\seed.jpg')
-        print(99)
         self.energizers = EnergizerList(4, "textures\energizer.jpg")
         self.health_counter = Counter(3)
         self.score_counter = Counter(0)
@@ -124,12 +122,12 @@ class GameMapLevel1(GameMap):
         return True
         
     def draw(self):
+        self.seeds.draw()
+        self.energizers.draw()
         self.walls.draw()
         self.pacman.draw()
         for ghost in self.ghosts:
             ghost.draw()
-        self.seeds.draw()
-        self.energizers.draw()
         self.health_counter.draw(Block(96, 832, 128, 32, colors.YELLOW), 'life', colors.BLACK)
         self.score_counter.draw(Block(96, 32, 608, 32, colors.GREEN), 'score', colors.BLACK)
 
@@ -144,29 +142,15 @@ class GameScene(AbstractScene):
             map,
         ]
         self.history = history
-        self.start_time = time.time()
+        self.start_time = datetime.now()
+        self.structures[0].restart()
     def check(self, dt):
         '''проверка сoстояния сцены'''
         if not self.structures[0].update(dt):
-            self.history.add(self.structures[0].score_counter.get(), time.time() - self.start_time)
+            self.history.add(self.structures[0].score_counter.get(), datetime.now() - self.start_time)
             if self.structures[0].health_counter.get() <= 0:
-                change_scene(3)
-                time.sleep(0.5)
+                function.change_scene(3)
+                time.sleep(0.2)
             else: 
-                change_scene(1)
-                time.sleep(0.5)
-    """
-    def draw(self, dt) -> None:
-        '''отрисовка'''
-        if not self.structures[0].update(dt):
-            self.history.add(self.structures[2].get(), time.localtime() - self.start_time)
-            if self.structures[1].get() <= 0:
-                change_scene(3)
-                datetime.time.sleep(1.5)
-            else: 
-                change_scene(1)
-                datetime.time.sleep(2)
-        self.structures[0].draw()
-        self.structures[1].draw(Block(96, 832, 128, 32, colors.YELLOW), 'life', colors.BLACK)
-        self.structures[2].draw(Block(96, 32, 608, 32, colors.GREEN), 'score', colors.BLACK)
-    """
+                function.change_scene(1)
+                time.sleep(0.2)

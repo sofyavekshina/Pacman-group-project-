@@ -5,7 +5,6 @@ from abstract_button import AbstractButton
 from abstract_scene import AbstractScene
 from block import Block
 from button import *
-
 # Класс сцены проигрыша
 class GameOverScene(AbstractScene):
     def __init__(self):
@@ -29,7 +28,7 @@ class GameOverScene(AbstractScene):
             scene=1
         ))
 
-    def check_buttons(self):
+    def check(self, dt):
         # Проверка клика по кнопкам
         for button in self.buttons:
             if button.is_clicked():
