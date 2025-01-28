@@ -21,4 +21,3 @@ def change_scene(scene_num : int):
     SCENE = SCENE_DICT[scene_num]
     map_level1 = GameMapLevel1()
     SCENE_DICT[2] = GameScene(map_level1, history)
-    print(scene_num)
