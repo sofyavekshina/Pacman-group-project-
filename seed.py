@@ -2,7 +2,7 @@ import pyray
 import random
 import abc
 from raylib import colors
-
+from raylib import *
 class AbstractFood(abc.ABC):
     """Абстракция класса сущности"""
 
@@ -64,9 +64,10 @@ class Seed(AbstractFood):
             filename (str) : название изображения
         """
 
+
         self.filename : str = filename
         self.image : pyray.Image = pyray.load_image(self.filename)
-        self.texture : pyray.Texture = pyray.load_texture_from_image(self.image)
+        #self.texture : pyray.Texture = pyray.load_texture_from_image(self.image)
         self.rect : pyray.Rectangle = pyray.Rectangle(x, y, self.image.width, self.image.height)
 
     def __eq__(self, other) -> bool:
@@ -93,7 +94,8 @@ class Seed(AbstractFood):
     def draw(self) -> None:
         """Отрисовка зерна"""
 
-        pyray.draw_texture(self.texture, int(self.rect.x), int(self.rect.y), colors.WHITE)
+        #pyray.draw_texture(self.texture, int(self.rect.x), int(self.rect.y), colors.WHITE)
+        pyray.draw_rectangle(int(self.rect.x), int(self.rect.y), 10, 10, colors.WHITE)
 
     def get_bonus(self) -> int:
         """Получение очков за съеденное зерно

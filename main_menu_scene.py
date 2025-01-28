@@ -24,7 +24,7 @@ class SceneMenu(AbstractScene):
             Block(15 * 32, 11 * 32, 32, 32, colors.PINK),
             Block(17 * 32, 11 * 32, 32, 32, colors.ORANGE),
             ]
-    def check_buttons(self) -> None:
+    def check(self) -> None:
         '''проверка всех кнопок сцены, нажата ли они и выполнение соответсвующих действий'''
         for button in self.buttons:
             if button.is_clicked():

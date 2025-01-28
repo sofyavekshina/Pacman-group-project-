@@ -3,62 +3,13 @@ import random
 import abc
 from raylib import colors
 from seed import *
-'''
-class AbstractFood(abc.ABC):
-    """Абстракция класса сущности"""
-
-    @abc.abstractmethod
-    def __init__(self, x: int, y: int, filename: str) -> None:
-        """Инициализация одной сущности
-
-        Args:
-            x (int): координата сущности по оси x
-            y (int): координата сущности по оси y
-            filename (str): название изображения
-        """
-        self.filename: str = filename
-        self.image: pyray.Image = pyray.load_image(self.filename)
-        self.texture: pyray.Texture = pyray.load_texture_from_image(self.image)
-        self.rect: pyray.Rectangle = pyray.Rectangle(x, y, self.image.width, self.image.height)
-
-    @abc.abstractmethod
-    def __eq__(self, other) -> bool:
-        """Сравнение двух сущностей
-
-        Args:
-            other (_type_): другая сущность
-
-        Returns:
-            bool: значение выражения
-        """
-
-    @abc.abstractmethod
-    def get_rect(self) -> pyray.Rectangle:
-        """Получение хитбокса сущности
-
-        Returns:
-            pyray.Rectangle: хитбокс сущности
-        """
-
-    @abc.abstractmethod
-    def draw(self) -> None:
-        """Отрисовка сущности"""
-
-    @abc.abstractmethod
-    def get_bonus(self) -> int:
-        """Получение очков за съеденную сущность
-
-        Returns:
-            int: количество очков
-        """
-'''
 class Energizer(AbstractFood):
     """Реализация энерджайзера"""
 
     def __init__(self, x: int, y: int, filename: str) -> None:
         self.filename : str = filename
         self.image : pyray.Image = pyray.load_image(self.filename)
-        self.texture : pyray.Texture = pyray.load_texture_from_image(self.image)
+        #self.texture : pyray.Texture = pyray.load_texture(self.filename)
         self.rect : pyray.Rectangle = pyray.Rectangle(x, y, self.image.width, self.image.height)
 
 
@@ -92,7 +43,8 @@ class Energizer(AbstractFood):
     def draw(self) -> None:
         """Отрисовка энерджайзера"""
 
-        pyray.draw_texture(self.texture, int(self.rect.x), int(self.rect.y), colors.WHITE)
+        #pyray.draw_texture(self.texture, int(self.rect.x), int(self.rect.y), colors.WHITE)
+        pyray.draw_rectangle(int(self.rect.x), int(self.rect.y), 15, 15 , colors.WHITE)
 
     def get_bonus(self) -> int:
         """Получение очков за съеденное зерно
@@ -102,42 +54,7 @@ class Energizer(AbstractFood):
         """
 
         return 50
-'''
-class AbstractFoodList(abc.ABC):
-    """Абстракция списка сущностей"""
 
-    @abc.abstractmethod
-    def __init__(self, n: int, filename: str) -> None:
-        """Инициализация списка сущностей
-
-        Args:
-            n (int): необходимое количество сущностей
-            filename (str): название изображения для сущностей
-        """
-        self.n: int = n
-        self.energizer_list: list[AbstractFood] = []
-        self.filename: str = filename
-
-    @abc.abstractmethod
-    def get_energizers(self) -> list[AbstractFood]:
-        """Получение списка сущностей
-
-        Returns:
-            list[AbstractFood]: Список сущностей
-        """
-
-    @abc.abstractmethod
-    def delete_energizer(self, energizer: AbstractFood) -> None:
-        """Удаление сущности
-
-        Args:
-            energizer (AbstractFood): Сущность, которую необходимо удалить
-        """
-
-    @abc.abstractmethod
-    def draw(self) -> None:
-        """Отрисовка сущностей"""
-'''
 class EnergizerList(AbstractFoodList):
     """Реализация списка энерджайзеров"""
 
@@ -160,7 +77,7 @@ class EnergizerList(AbstractFoodList):
                 x_new, y_new = map(int, lines[line - 1].strip().split(', '))
                 self.energizer_list.append(Energizer(x_new, y_new, filename))
 
-    def get_energizers(self) -> list[AbstractFood]:
+    def get_seeds(self) -> list[AbstractFood]:
         """Получение списка энерджайзеров
 
         Returns:
@@ -169,7 +86,7 @@ class EnergizerList(AbstractFoodList):
 
         return self.energizer_list
 
-    def delete_energizer(self, energizer: AbstractFood) -> None:
+    def delete_seed(self, energizer: AbstractFood) -> None:
         """Удаление энерджайзера
 
         Args:

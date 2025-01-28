@@ -42,7 +42,7 @@ class AbstarctWallMap(abc.ABC):
             Walls(self.borders),
         ]
     @abc.abstractmethod
-    def draw_map(self):
+    def draw(self):
         for walls in self.walls:
             walls.draw_walls()
     @abc.abstractmethod
@@ -117,7 +117,7 @@ class WallMapLevel1(AbstarctWallMap):
         self.walls.append(Walls(self.ghost_room))
         self.walls.append(Walls(self.lower_part_of_map))
 
-    def draw_map(self):
+    def draw(self):
         for walls in self.walls:
             walls.draw_walls()
 

@@ -46,7 +46,7 @@ class RecordsTable(AbstractScene):
             ))
         '''
 
-    def check_buttons(self):
+    def check(self):
         # Проверка кликов по кнопкам
         for button in self.buttons:
             if button.is_clicked():
